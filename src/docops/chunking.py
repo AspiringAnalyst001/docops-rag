@@ -16,7 +16,11 @@ def clean(text):
         elif not in_code and re.match(r"\s*(import |export |</?[A-Za-z])", line):
             continue
         lines.append(line)
-    return title, "\n".join(lines)
+        body = "\n".join(lines)
+    if not title:
+        heading = re.search(r"^# (.+)$", body, re.M)
+        title = heading.group(1).strip() if heading else ""
+    return title, body
 
 def split_sections(text):
     sections, current, in_code = [], [], False
