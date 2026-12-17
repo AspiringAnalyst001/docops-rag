@@ -13,8 +13,11 @@ def clean(text):
         if line.lstrip().startswith("```"):
             in_code = not in_code
         # drop MDX imports and JSX tags, but never inside code blocks
-        elif not in_code and re.match(r"\s*(import |export |</?[A-Za-z])", line):
-            continue
+        elif not in_code:
+            line = re.sub(r'<APILink fn="([^"]+)"[^>]*/>', r"`\1`", line)
+            # drop MDX imports and JSX tags, but never inside code blocks
+            if re.match(r"\s*(import |export |</?[A-Za-z])", line):
+                continue
         lines.append(line)
         body = "\n".join(lines)
     if not title:

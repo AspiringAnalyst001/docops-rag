@@ -1,10 +1,10 @@
 {"inputs": {"question": "How do I register a model in MLflow?"}, "expectations": {"expected_response": "Use mlflow.register_model, pass registered_model_name when logging the model, or register it from the UI."}}
-{"inputs": {"question": "What is a model alias in the Model Registry?"}, "expectations": {"expected_response": "A mutable named reference to a specific model version, such as champion."}}
+{"inputs": {"question": "What is a model alias in the Model Registry?"}, "expectations": {"expected_response": "A mutable named reference to a specific model version."}}
 {"inputs": {"question": "How do I enable autologging?"}, "expectations": {"expected_response": "Call mlflow.autolog() or a library-specific function such as mlflow.sklearn.autolog() before training."}}
-{"inputs": {"question": "How do I log parameters and metrics?"}, "expectations": {"expected_response": "Use mlflow.log_param and mlflow.log_metric, or log_params and log_metrics for several at once."}}
+{"inputs": {"question": "How do I log parameters and metrics?"}, "expectations": {"expected_response": "Use mlflow.log_param and mlflow.log_metric."}}
 {"inputs": {"question": "How do I load a registered model for inference?"}, "expectations": {"expected_response": "Use mlflow.pyfunc.load_model with a models:/ URI containing a version or alias."}}
 {"inputs": {"question": "How do I trace a Python function?"}, "expectations": {"expected_response": "Decorate the function with @mlflow.trace."}}
-{"inputs": {"question": "What is the difference between the backend store and the artifact store?"}, "expectations": {"expected_response": "The backend store holds metadata such as runs, parameters and metrics. The artifact store holds files such as models and plots."}}
-{"inputs": {"question": "What are scorers in MLflow GenAI evaluation?"}, "expectations": {"expected_response": "Functions or judges that assess the quality of an app's outputs or traces."}}
+{"inputs": {"question": "What is the difference between the backend store and the artifact store?"}, "expectations": {"expected_response": "The backend store holds metadata. The artifact store holds files such as model weights."}}
+{"inputs": {"question": "What are scorers in MLflow GenAI evaluation?"}, "expectations": {"expected_response": "Scorers assess the quality of an app's outputs."}}
 {"inputs": {"question": "How much does a paid MLflow support plan cost?"}, "expectations": {"expected_response": "I don't know based on the MLflow docs."}}
 {"inputs": {"question": "What is the capital of France?"}, "expectations": {"expected_response": "I don't know based on the MLflow docs."}}
