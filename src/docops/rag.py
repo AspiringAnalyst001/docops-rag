@@ -24,16 +24,28 @@ def retrieve(question, k=5):
     return [{"page_content": content, "metadata": {"path": path}}
             for path, content, _score in res["result"]["data_array"]]
 
+REFUSAL = "I don't know based on the MLflow docs."
+
+GUARD = """You screen questions for an MLflow documentation assistant.
+Reply YES if the question could be about MLflow or ML engineering
+(tracking, models, tracing, evaluation, deployment), even if MLflow is not named.
+Otherwise reply NO. Reply with one word only."""
+
+def llm(system, user, max_tokens=600):
+    res = get_deploy_client("databricks").predict(endpoint=LLM, inputs={
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": 0.0,
+        "max_tokens": max_tokens,
+    })
+    return res["choices"][0]["message"]["content"]
+
 @mlflow.trace
 def answer(question):
     docs = retrieve(question)
+    if llm(GUARD, question, max_tokens=5).strip().upper().startswith("NO"):
+        return REFUSAL
     context = "\n\n".join(f"[{d['metadata']['path']}]\n{d['page_content']}" for d in docs)
-    res = get_deploy_client("databricks").predict(endpoint=LLM, inputs={
-        "messages": [
-            {"role": "system", "content": PROMPT.format(context=context)},
-            {"role": "user", "content": question},
-        ],
-        "temperature": 0.1,
-        "max_tokens": 600,
-    })
-    return res["choices"][0]["message"]["content"]
+    return llm(PROMPT.format(context=context), question)
