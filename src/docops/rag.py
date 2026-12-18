@@ -1,4 +1,5 @@
 import mlflow
+import os
 from mlflow.deployments import get_deploy_client
 from databricks.ai_search.client import AISearchClient
 
@@ -18,7 +19,7 @@ Context:
 
 @mlflow.trace(span_type="RETRIEVER")
 def retrieve(question, k=5):
-    index = AISearchClient(disable_notice=True).get_index(
+    index =     index = search_client().get_index(
         endpoint_name="docops-search", index_name="workspace.docops.chunks_index")
     res = index.similarity_search(query_text=question, columns=["path", "content"], num_results=k)
     return [{"page_content": content, "metadata": {"path": path}}
@@ -49,3 +50,14 @@ def answer(question):
         return REFUSAL
     context = "\n\n".join(f"[{d['metadata']['path']}]\n{d['page_content']}" for d in docs)
     return llm(PROMPT.format(context=context), question)
+
+def search_client():
+    if not os.getenv("DATABRICKS_CLIENT_ID"):
+        return AISearchClient(disable_notice=True)  # in a notebook
+    host = os.environ["DATABRICKS_HOST"].removeprefix("https://")
+    return AISearchClient(
+        workspace_url=f"https://{host}",
+        service_principal_client_id=os.environ["DATABRICKS_CLIENT_ID"],
+        service_principal_client_secret=os.environ["DATABRICKS_CLIENT_SECRET"],
+        disable_notice=True,
+    )
