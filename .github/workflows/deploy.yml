@@ -1,0 +1,26 @@
+name: Deploy pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_pipeline:
+        description: "Run the full pipeline after deploying"
+        type: boolean
+        default: false
+
+env:
+  DATABRICKS_HOST: https://dbc-a55baa79-bd54.cloud.databricks.com
+  DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle validate
+      - run: databricks bundle deploy
+      - if: ${{ inputs.run_pipeline }}
+        run: databricks bundle run docops_pipeline
