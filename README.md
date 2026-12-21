@@ -4,7 +4,7 @@ A RAG assistant over the MLflow docs, built on **Databricks Free Edition** with 
 production-style workflow: automated data pipeline, evaluation-gated releases,
 CI/CD, and a deployed app.
 
-![App screenshot](docs/app.png)
+![App screenshot](app.png)
 
 ## Architecture
 GitHub → (Actions: tests, bundle deploy) → Databricks Job:
